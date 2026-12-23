@@ -87,6 +87,12 @@ section.alt .card { border-color: transparent; }
 .shots img { width: 220px; flex: 0 0 auto; border-radius: 28px; scroll-snap-align: start;
   box-shadow: 0 10px 26px rgba(16,48,58,.14); }
 
+.cast-note { margin: 0; color: var(--ink-soft); }
+.cast-own { font-size: 1.25rem; margin: 1.4em 0 0; }
+.cast { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; list-style: none;
+  margin: 18px 0 0; padding: 0; text-align: center; font: 600 1.05rem Fredoka, sans-serif; }
+.cast img { width: 100%; border-radius: 50%; margin-bottom: 6px; }
+
 .note { background: var(--tint); border-radius: var(--radius); padding: 24px; }
 .note p { margin: 0; }
 
@@ -124,6 +130,7 @@ footer.bottom .end { margin-left: auto; }
   .hero .wrap { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 40px; }
   .hero .tutor { max-width: 240px; grid-row: 1; }
   .grid { grid-template-columns: 1fr; }
+  .cast { grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .toc ol { columns: 1; }
   footer.bottom .end { margin-left: 0; }
 }
