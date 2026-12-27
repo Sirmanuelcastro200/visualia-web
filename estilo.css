@@ -98,7 +98,7 @@ section.alt .card { border-color: transparent; }
 
 .page-head { background: var(--tint); }
 .page-head .wrap { padding-top: 44px; padding-bottom: 36px; }
-.page-head h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.page-head h1 { font-size: min(9vw, clamp(2rem, 4.5vw, 2.8rem)); }
 .page-head p { margin: 0; color: var(--ink-soft); }
 
 .legal { padding: 36px 0 56px; }
