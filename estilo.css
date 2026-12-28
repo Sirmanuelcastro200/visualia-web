@@ -70,6 +70,8 @@ nav.main a.lang { border: 1.5px solid var(--line); }
 .pill { display: inline-block; background: #fff; color: var(--turquoise-deep);
   font-weight: 700; padding: 12px 22px; border-radius: 999px; }
 a.pill { text-decoration: none; }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; }
+a.pill.deep { background: var(--turquoise-deep); color: #fff; }
 .hero small { display: block; margin-top: 12px; opacity: .95; font-size: .95rem; }
 
 section.block { padding: 56px 0; }
@@ -82,12 +84,34 @@ section.alt .card { border-color: transparent; }
 .card h3 { font-size: 1.25rem; color: var(--turquoise-deep); }
 .card p { margin: 0; color: var(--ink-soft); }
 
-.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+.shots { display: flex; align-items: flex-start; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain; padding: 8px 4px 20px; margin-top: 18px; }
-.shots img { width: 220px; flex: 0 0 auto; border-radius: 28px; scroll-snap-align: start;
-  box-shadow: 0 10px 26px rgba(16,48,58,.14); }
+.shots img, .shots video { width: 240px; height: auto; aspect-ratio: 1320 / 2868; flex: 0 0 auto; border-radius: 28px;
+  scroll-snap-align: start; box-shadow: 0 10px 26px rgba(16,48,58,.14); }
+.shots video { display: block; background: var(--tint); object-fit: cover; }
+.shots video:focus-visible, .shots:focus-visible { outline: 3px solid var(--turquoise-deep); outline-offset: 3px; }
+
+.ad { background: var(--sun); }
+.ad .wrap { display: grid; grid-template-columns: 1fr 340px; column-gap: 56px; }
+.ad .say { align-self: end; }
+section.ad h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
+.ad .say p { font-size: 1.2rem; margin: 0; }
+.ad .aside { align-self: start; margin-top: 18px; }
+.ad .aside > p { margin: 0; font-size: .95rem; }
+.ad details { border: 0; padding: 10px 0 0; }
+.ad details p { color: var(--ink); }
+.ad .screen { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: center; scroll-margin-top: 80px; }
+.ad video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px;
+  background: var(--tint); box-shadow: 0 14px 34px rgba(90,62,0,.28); }
+.ad button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0 0 26px; border-radius: 28px; background: none;
+  cursor: pointer; display: flex; align-items: flex-end; justify-content: center; }
+.ad button[hidden] { display: none; }
+.ad button span { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff;
+  font: 700 1.1rem Figtree, system-ui, sans-serif; padding: 14px 24px; border-radius: 999px; }
+.ad video:focus-visible, .ad button:focus-visible, .ad summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .cast-note { margin: 0; color: var(--ink-soft); }
+.more { margin: 22px 0 0; color: var(--ink-soft); }
 .cast-own { font-size: 1.25rem; margin: 1.4em 0 0; }
 .cast { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; list-style: none;
   margin: 18px 0 0; padding: 0; text-align: center; font: 600 1.05rem Fredoka, sans-serif; }
@@ -130,6 +154,8 @@ footer.bottom .end { margin-left: auto; }
   .hero .wrap { grid-template-columns: 1fr; padding-top: 36px; padding-bottom: 40px; }
   .hero .tutor { max-width: 240px; grid-row: 1; }
   .grid { grid-template-columns: 1fr; }
+  .ad .wrap { grid-template-columns: 1fr; }
+  .ad .screen { grid-area: auto; width: min(100%, 340px); margin: 22px auto 0; }
   .cast { grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .toc ol { columns: 1; }
   footer.bottom .end { margin-left: 0; }
@@ -141,7 +167,9 @@ footer.bottom .end { margin-left: auto; }
   header.top .wrap { gap: 6px 10px; }
   nav.main { width: 100%; gap: 2px; }
   nav.main a { padding: 5px 9px; font-size: .95rem; }
-  .shots img { width: 180px; }
+  .shots img, .shots video { width: min(66vw, 260px); }
+  /* Que quepa entero sin mover la página, con las barras del navegador puestas. */
+  .ad .screen { width: min(82vw, 300px); scroll-margin-top: 16px; }
 }
 /* En el modo de alto contraste los fondos desaparecen: que botones y página
    actual se sigan viendo, con un borde. */
